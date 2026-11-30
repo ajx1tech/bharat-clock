@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "version": "2026-11-17",
+    "note": "Rules are DATA. Every legal number carries a verification_status: OFFICIAL-LISTING (copied from a government page), SECONDARY (several non-official sources agree; confirm in the Act), VERIFY-NEEDED (single/blog source or unknown). Re-verify before real use."
+  },
+  "rules": [
+    {
+      "id": "msme-delayed-payment",
+      "pack": "msme",
+      "name": {
+        "en": "Delayed payment to a micro/small supplier",
+        "hi": "सूक्ष्म/लघु आपूर्तिकर्ता को विलंबित भुगतान",
+        "mr": "सूक्ष्म/लघु पुरवठादाराला विलंबित देयक"
+      },
+      "days_no_agreement": 15,
+      "days_max_with_agreement": 45,
+      "interest_multiplier": 3,
+      "interest_basis": "RBI Bank Rate (user must enter the current rate)",
+      "interest_compounding": "monthly rests (confirm in MSMED Act s.16)",
+      "legal_basis": "MSMED Act 2006, Section 15 (payment time) and Section 16 (interest); Income-tax Act Section 43B(h) (buyer deduction)",
+      "verification_status": "SECONDARY",
+      "source_url": "https://indiacode.nic.in",
+      "source_note": "15 days with no agreement / max 45 days with written agreement is repeated by several secondary sources. Whether days are calendar or working, the exact appointed-day counting, the interest compounding rule, and which portal now takes complaints (Samadhaan vs the newer ODR portal after the 2026 amendment) are VERIFY-NEEDED.",
+      "verify_items": [
+        "Calendar vs working days",
+        "Interest compounding rule and current RBI Bank Rate",
+        "Which portal currently accepts delayed-payment complaints (Samadhaan or ODR)",
+        "Effect of the MSMED (Amendment) Bill 2026"
+      ]
+    },
+    {
+      "id": "mh-income-certificate",
+      "pack": "cert",
+      "name": {
+        "en": "Income Certificate (Maharashtra)",
+        "hi": "आय प्रमाणपत्र (महाराष्ट्र)",
+        "mr": "उत्पन्न प्रमाणपत्र (महाराष्ट्र)"
+      },
+      "days": 15,
+      "designated_officer": "Nayab Tahsildar",
+      "first_appellate": "Tahsildar",
+      "second_appellate": "Sub Divisional Officer",
+      "legal_basis": "Maharashtra Right to Public Services Act, 2015",
+      "verification_status": "OFFICIAL-LISTING",
+      "source_url": "https://nanded.gov.in/en/service/maharashtra-right-to-public-services-act/",
+      "source_note": "Time limit and officers copied from a district government page listing the notified services; the page is not recent. Re-check on the Aaple Sarkar RTS list: https://aaplesarkar.mahaonline.gov.in/en/CommonForm/CitizenServices_RTS",
+      "verify_items": ["Re-check current notified time limit and officers on Aaple Sarkar", "Calendar vs working days"]
+    },
+    {
+      "id": "mh-domicile-certificate",
+      "pack": "cert",
+      "name": {
+        "en": "Age, Nationality & Domicile Certificate (Maharashtra)",
+        "hi": "आयु, राष्ट्रीयता और अधिवास प्रमाणपत्र (महाराष्ट्र)",
+        "mr": "वय, राष्ट्रीयत्व व अधिवास प्रमाणपत्र (महाराष्ट्र)"
+      },
+      "days": 15,
+      "designated_officer": "Tahsildar",
+      "first_appellate": "Sub Divisional Officer",
+      "second_appellate": "Additional Collector",
+      "legal_basis": "Maharashtra Right to Public Services Act, 2015",
+      "verification_status": "OFFICIAL-LISTING",
+      "source_url": "https://nanded.gov.in/en/service/maharashtra-right-to-public-services-act/",
+      "source_note": "Same district government listing as the income certificate; re-check on Aaple Sarkar.",
+      "verify_items": ["Re-check current notified time limit and officers on Aaple Sarkar", "Calendar vs working days"]
+    },
+    {
+      "id": "mh-caste-certificate",
+      "pack": "cert",
+      "name": {
+        "en": "Caste Certificate (Maharashtra)",
+        "hi": "जाति प्रमाणपत्र (महाराष्ट्र)",
+        "mr": "जात प्रमाणपत्र (महाराष्ट्र)"
+      },
+      "days": 45,
+      "designated_officer": null,
+      "first_appellate": null,
+      "second_appellate": null,
+      "legal_basis": "Maharashtra Right to Public Services Act, 2015",
+      "verification_status": "VERIFY-NEEDED",
+      "source_url": "https://aaplesarkar.mahaonline.gov.in/en/CommonForm/CitizenServices_RTS",
+      "source_note": "The 45-day figure comes from a blog only. Officers not confirmed. Check the official RTS list and overwrite the days if different.",
+      "verify_items": ["Confirm the 45-day limit on the official RTS list", "Confirm designated and appellate officers"]
+    },
+    {
+      "id": "mh-ncl-certificate",
+      "pack": "cert",
+      "name": {
+        "en": "Non-Creamy Layer Certificate (Maharashtra)",
+        "hi": "नॉन-क्रीमी लेयर प्रमाणपत्र (महाराष्ट्र)",
+        "mr": "नॉन-क्रिमी लेयर प्रमाणपत्र (महाराष्ट्र)"
+      },
+      "days": null,
+      "designated_officer": null,
+      "first_appellate": null,
+      "second_appellate": null,
+      "legal_basis": "Maharashtra Right to Public Services Act, 2015 (service is listed on Aaple Sarkar; time limit not confirmed)",
+      "verification_status": "VERIFY-NEEDED",
+      "source_url": "https://aaplesarkar.mahaonline.gov.in/en/CommonForm/CitizenServices_RTS",
+      "source_note": "No time limit confirmed. The user must enter the days shown on the official RTS list.",
+      "verify_items": ["Find the notified time limit and officers on the official RTS list"]
+    }
+  ],
+  "appeal_windows": {
+    "first_appeal": "About 30 days from the delay or rejection (SECONDARY sources; confirm in the Act/Rules)",
+    "commission_appeal": "About 60 days from the second appellate order (SECONDARY sources; confirm in the Act/Rules)",
+    "verification_status": "VERIFY-NEEDED"
+  }
+}

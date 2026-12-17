@@ -5,55 +5,199 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bharat Clock</title>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#1b2430;--mute:#5b6675;--line:#d9dee7;--brand:#0b5fa5;--brand-ink:#fff;
---ok:#0a7a3d;--okbg:#e3f5ea;--soon:#8a5a00;--soonbg:#fff1d1;--over:#b3261e;--overbg:#fde7e5;--warn:#6b4e00}
-@media (prefers-color-scheme:dark){:root{--bg:#10151c;--card:#18202a;--ink:#e8edf4;--mute:#9aa7b8;--line:#2b3644;--brand:#5aa9ee;--brand-ink:#08111b;
---ok:#6fd49a;--okbg:#12301f;--soon:#f2c767;--soonbg:#3a2d0c;--over:#ff9a92;--overbg:#40181a;--warn:#e6c36a}}
+:root{
+  --bg:#edf2f8;--card:#fff;--ink:#15233b;--mute:#4d6078;--line:#cfdae8;--soft:#e5edf7;
+  --stage:#f5f8fc;--glow:#e1e9fc;color-scheme:light;
+  --brand:#0b5fa5;--brand-h:#084b84;--brand-ink:#ffffff;
+  --ok:#0a7a3d;--okbg:#e4f6ec;--soon:#945b00;--soonbg:#fff2d6;--over:#b3261e;--overbg:#fde8e6;--warn:#6b4e00;
+  --shadow:0 2px 10px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1424;--card:#142136;--ink:#eef4ff;--mute:#afbed3;--line:#30425d;--soft:#1d2c45;
+    --stage:#101c31;--glow:#203355;color-scheme:dark;
+    --brand:#5aa9ee;--brand-h:#76b9f2;--brand-ink:#07111b;
+    --ok:#6fd49a;--okbg:#112e1e;--soon:#f2c767;--soonbg:#36290a;--over:#ff9a92;--overbg:#3c1618;--warn:#e6c36a;
+    --shadow:0 4px 16px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1424;--card:#142136;--ink:#eef4ff;--mute:#afbed3;--line:#30425d;--soft:#1d2c45;
+    --stage:#101c31;--glow:#203355;color-scheme:dark;
+  --brand:#5aa9ee;--brand-h:#76b9f2;--brand-ink:#07111b;
+  --ok:#6fd49a;--okbg:#112e1e;--soon:#f2c767;--soonbg:#36290a;--over:#ff9a92;--overbg:#3c1618;--warn:#e6c36a;
+  --shadow:0 4px 16px rgba(0,0,0,.35);
+}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:12px 14px 40px}
-header{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:6px 0}
-h1{font-size:1.45rem;margin:0}
-.tag{color:var(--mute);margin:2px 0 0;font-size:.95rem}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 18px 48px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:6px 0 10px}
+.brand{display:flex;flex-direction:column;gap:2px}
+h1{font-size:1.65rem;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:8px}
+.tag{color:var(--mute);margin:0;font-size:.96rem}
+.hdr-ctrls{display:flex;gap:8px;align-items:center}
+.theme-btn{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-weight:600;font-size:.92rem;line-height:1.2;box-shadow:var(--shadow)}
+.theme-btn:hover{border-color:var(--brand)}
 select,input,button,textarea{font:inherit;color:inherit}
-select,input[type=text],input[type=number],input[type=date],input[type=email]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
-.notice{background:var(--soonbg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
-nav{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
-nav button{flex:1 0 auto;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;font-weight:600}
+select,input[type=text],input[type=number],input[type=date],input[type=email]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);transition:border-color .15s}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,95,165,.14)}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 5px}
+.impact{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:.86rem;color:var(--mute);margin:4px 0 10px}
+.impact b{color:var(--ink)}
+.notice{background:var(--soonbg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:.88rem;margin:8px 0 12px;border:1px solid rgba(148,91,0,.18)}
+nav{display:flex;gap:8px;overflow-x:auto;margin:10px 0 14px;padding-bottom:2px}
+nav button{flex:1 0 auto;padding:11px 14px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;font-weight:600;box-shadow:var(--shadow);transition:all .15s}
 nav button[aria-selected=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:520px){.row{grid-template-columns:1fr}}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.btn{padding:11px 16px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:700;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.card.st-ok{border-left:6px solid var(--ok)}
+.card.st-soon{border-left:6px solid var(--soon)}
+.card.st-overdue{border-left:6px solid var(--over)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+@media (max-width:600px){.row{grid-template-columns:1fr}.wrap{padding:12px 12px 40px}}
+.field-chip-row{display:flex;gap:8px;align-items:center}
+.field-chip-row input{flex:1 1 auto;min-width:0}
+.rate-chip{flex:0 0 auto;padding:9px 11px;border-radius:10px;border:1px dashed var(--brand);background:var(--soft);color:var(--brand);font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.rate-chip:hover{background:var(--brand);color:var(--brand-ink)}
+@media (max-width:520px){.field-chip-row{flex-direction:column;align-items:stretch}}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{padding:11px 18px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:700;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--brand-h)}
 .btn.alt{background:transparent;color:var(--brand)}
-.btn.small{padding:6px 10px;font-size:.85rem}
-.chip{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:.9rem}
+.btn.alt:hover{background:var(--soft)}
+.btn.small{padding:7px 12px;font-size:.86rem}
+.res-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{display:inline-block;padding:5px 13px;border-radius:999px;font-weight:800;font-size:.9rem;letter-spacing:.01em}
 .chip.ok{background:var(--okbg);color:var(--ok)}.chip.soon{background:var(--soonbg);color:var(--soon)}.chip.overdue{background:var(--overbg);color:var(--over)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
-.fact{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.fact b{display:block;font-size:1.15rem}.fact span{color:var(--mute);font-size:.82rem}
-.badge{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.fact{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.fact b{display:block;font-size:1.18rem;font-variant-numeric:tabular-nums}.fact span{color:var(--mute);font-size:.82rem}
+.badge{display:inline-block;font-size:.78rem;padding:3px 9px;border-radius:6px;border:1px solid var(--line);color:var(--mute);font-weight:600}
 .badge.v{border-color:var(--over);color:var(--over)}.badge.s{border-color:var(--soon);color:var(--soon)}.badge.o{border-color:var(--ok);color:var(--ok)}
-ol,ul{padding-left:1.2rem;margin:6px 0}li{margin:4px 0}
-textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:.88rem}
+
+/* Timeline */
+.tl-wrap{margin:16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.tl-title{font-size:.85rem;font-weight:700;color:var(--mute);margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em}
+.tl{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;position:relative}
+.tl-step{flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;min-width:0}
+.tl-step:not(:last-child)::after{content:"";position:absolute;top:11px;left:calc(50% + 14px);right:calc(-50% + 14px);height:3px;background:var(--line);z-index:0}
+.tl-step.done:not(:last-child)::after{background:var(--brand)}
+.tl-step.overdue:not(:last-child)::after{background:var(--over)}
+.tl-dot{width:24px;height:24px;border-radius:999px;border:3px solid var(--line);background:var(--card);z-index:1;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.tl-step.done .tl-dot{border-color:var(--brand);background:var(--brand);color:var(--brand-ink)}
+.tl-step.ok .tl-dot{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.tl-step.soon .tl-dot{border-color:var(--soon);background:var(--soonbg);color:var(--soon)}
+.tl-step.overdue .tl-dot{border-color:var(--over);background:var(--overbg);color:var(--over)}
+.tl-step.warn .tl-dot{border-color:var(--soon);background:var(--soonbg);color:var(--soon)}
+.tl-lbl{font-size:.8rem;font-weight:700;margin-top:6px;line-height:1.25}
+.tl-date{font-size:.78rem;color:var(--mute);font-variant-numeric:tabular-nums;margin-top:2px}
+.tl-tag{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:999px;font-size:.73rem;font-weight:800}
+.tl-tag.ok{background:var(--okbg);color:var(--ok)}.tl-tag.soon{background:var(--soonbg);color:var(--soon)}.tl-tag.overdue{background:var(--overbg);color:var(--over)}
+
+
+/* Checklist */
+.chk-box{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chk-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.chk-count{font-size:.84rem;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.chk-count.ready{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.chk-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.chk-item label{display:flex;align-items:flex-start;gap:9px;margin:0;font-weight:500;font-size:.92rem;cursor:pointer}
+.chk-item input[type=checkbox]{width:17px;height:17px;margin-top:3px;accent-color:var(--brand);flex:0 0 auto}
+
+ol,ul{padding-left:1.25rem;margin:6px 0}li{margin:5px 0}
+.sec-h{display:block;margin:14px 0 6px;font-size:.98rem}
+textarea.draft-ed{width:100%;min-height:240px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:.9rem;line-height:1.5;resize:vertical}
+.draft-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.print-letter{display:none}
 .hide{display:none}.mute{color:var(--mute);font-size:.9rem}.err{color:var(--over);font-weight:600;margin-top:8px}
-a{color:var(--brand)}footer{margin-top:24px;color:var(--mute);font-size:.82rem;text-align:center}
+a{color:var(--brand)}footer{margin-top:28px;color:var(--mute);font-size:.84rem;text-align:center}
+
+
+/* Workspace */
+header{position:relative;overflow:hidden;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+header::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#efa248,#55ab89,#717bd2)}
+h1{font-size:clamp(1.8rem,3vw,2.45rem)}
+.hdr-ctrls{flex-wrap:wrap}
+.impact{justify-content:flex-start;gap:8px;margin:14px 0 10px;padding:0;background:none;border:0}
+.impact span,.live-status{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.84rem;font-weight:650}
+.live-status{display:inline-flex;align-items:center;gap:7px;background:var(--soft)}
+.live-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mute);flex:none}
+.live-status[data-live]::before{background:var(--ok);box-shadow:0 0 0 3px var(--okbg)}
+.workspace:not(.hide){display:grid;gap:16px;align-items:start}
+.workspace>.card,.stage>.card{margin:0}
+.stage{min-width:0;scroll-margin-top:12px}
+@media (min-width:900px){
+  .workspace{grid-template-columns:420px minmax(0,1fr)}
+  .input-card .field-chip-row{flex-direction:column;align-items:stretch}
+}
+.kicker{display:block;margin:0;color:var(--brand);font-size:.79rem;font-weight:800;letter-spacing:.065em;text-transform:uppercase}
+.input-card h2,.empty-stage h2{margin:5px 0 8px;line-height:1.15;letter-spacing:-.025em;font-size:1.65rem}
+.input-card .mute{margin-top:0}
+.empty-stage{display:grid;align-content:center;justify-items:start;min-height:440px;padding:clamp(22px,4vw,56px);border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 100% 0,var(--glow),transparent 66%),var(--stage);box-shadow:var(--shadow)}
+.empty-stage h2{font-size:clamp(1.8rem,3.3vw,2.65rem)}
+.empty-stage p{margin:4px 0 16px;max-width:43ch}
+.empty-stage ul{display:grid;gap:4px;list-style:none;margin:0 0 20px;padding:0}
+.empty-stage li{margin:0;display:flex;align-items:center;gap:9px;font-weight:650}
+.empty-stage li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.res-head{display:grid;gap:10px;margin-bottom:14px;padding:16px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,var(--soft),var(--stage))}
+.res-meta,.res-metrics{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.res-metrics{align-items:baseline;gap:8px 22px}
+.res-metric,.claim strong{font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.035em;line-height:1.15}
+.claim{display:grid;gap:2px}
+.claim strong,.fact b,.tl-date,input[type=date],#m_amt{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.claim span{font-size:.78rem;color:var(--mute)}
+.chip{text-transform:uppercase}
+.facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))}
+.fact b,.tl-meta{overflow-wrap:anywhere}
+.chk-progress{display:block;appearance:none;width:100%;height:5px;margin:0 0 10px;border:0;border-radius:999px;overflow:hidden;background:var(--line);color:var(--ok)}
+.chk-progress::-webkit-progress-bar{background:var(--line)}
+.chk-progress::-webkit-progress-value{background:var(--ok);transition:width .2s}
+.chk-progress::-moz-progress-bar{background:var(--ok)}
+.draft-actions{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--stage)}
+.draft-actions button{background:var(--card)}
+.draft-count{display:block;text-align:right;font-variant-numeric:tabular-nums}
+#rules a{overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (max-width:600px){
+  header{padding:14px}
+  nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+  nav button{padding:9px 5px;font-size:.86rem}
+  .empty-stage{min-height:0}
+  .tl-wrap{padding-inline:7px}
+  .tl{gap:4px}
+  .tl-lbl,.tl-date,.tl-tag{font-size:.68rem}
+  .tl-tag{padding-inline:3px}
+}
+@page{margin:22mm 19mm}
+@media print{
+  html,body{background:#fff;color:#000;font:12pt Georgia,serif}
+  .wrap{max-width:none;padding:0}
+  header,.impact,.notice,nav,.input-card,.empty-stage,.tl-wrap,.chk-box,.steps-box,.draft-actions,.no-print,textarea.draft-ed,footer,#p-clocks,#p-rules,section.hide,.has-letter>:not(.print-letter){display:none!important}
+  .workspace:not(.hide){display:block}
+  .card{border:none;box-shadow:none;padding:0;margin:0;border-left:none!important}
+  .print-letter{display:block;color:#111;font:11pt/1.65 Georgia,"Nirmala UI",serif}
+  .letter-body{white-space:pre-wrap;overflow-wrap:anywhere}
+  .letter-footer{margin-top:20pt;padding-top:8pt;border-top:1px solid #aaa;font-size:9pt;break-inside:avoid}
+  .fact,.res-head,.chip,.badge{background:#fff!important;color:#000!important}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div><h1>⏱ Bharat Clock</h1><p class="tag" id="tagline"></p></div>
-  <div style="min-width:130px"><select id="lang" aria-label="Language">
-    <option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select></div>
+  <div class="brand"><h1>⏱ Bharat Clock</h1><p class="tag" id="tagline"></p></div>
+  <div class="hdr-ctrls"><span class="live-status" id="live_status" role="status"></span>
+    <button type="button" class="theme-btn" id="theme_btn"></button>
+    <div style="min-width:124px"><select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select></div>
+  </div>
 </header>
+<div class="impact" id="impact_strip"></div>
 <div class="notice" id="disclaimer"></div>
+<p class="notice hide" id="file_hint"></p>
 <nav role="tablist" id="tabs"></nav>
 
-<section id="p-msme">
-  <div class="card"><p class="mute" id="msme_intro"></p>
+<section id="p-msme" class="workspace">
+  <div class="card input-card"><span class="kicker" id="msme_kicker"></span><h2 id="msme_title"></h2><p class="mute" id="msme_intro"></p>
     <div class="row">
       <div><label for="m_you" id="l_m_you"></label><input type="text" id="m_you" maxlength="80"></div>
       <div><label for="m_buyer" id="l_m_buyer"></label><input type="text" id="m_buyer" maxlength="80"></div>
@@ -61,18 +205,24 @@ a{color:var(--brand)}footer{margin-top:24px;color:var(--mute);font-size:.82rem;t
       <div><label for="m_amt" id="l_m_amt"></label><input type="number" id="m_amt" min="1" step="any" inputmode="decimal"></div>
       <div><label for="m_acc" id="l_m_acc"></label><input type="date" id="m_acc"></div>
       <div><label for="m_agreed" id="l_m_agreed"></label><input type="number" id="m_agreed" min="0" max="3650" inputmode="numeric"></div>
-      <div><label for="m_bank" id="l_m_bank"></label><input type="number" id="m_bank" min="0.01" max="30" step="any" inputmode="decimal"></div>
+      <div>
+        <label for="m_bank" id="l_m_bank"></label>
+        <div class="field-chip-row">
+          <input type="number" id="m_bank" min="0.01" max="30" step="any" inputmode="decimal">
+          <button type="button" class="rate-chip" id="m_rate_chip"></button>
+        </div>
+      </div>
       <div><label for="m_email" id="l_m_email"></label><input type="email" id="m_email" maxlength="120"></div>
     </div>
     <label style="font-weight:500"><input type="checkbox" id="m_udyam" style="width:auto"> <span id="l_m_udyam"></span></label>
-    <div class="btns"><button class="btn" id="m_calc"></button><button class="btn alt" id="m_save"></button><button class="btn alt" id="m_demo"></button></div>
-    <div class="err" id="m_err"></div>
+    <div class="btns"><button type="button" class="btn" id="m_calc"></button><button type="button" class="btn alt" id="m_save"></button><button type="button" class="btn alt" id="m_demo"></button></div>
+    <div class="err" id="m_err" role="status"></div>
   </div>
-  <div id="m_out"></div>
+  <div id="m_out" class="stage" tabindex="-1"></div>
 </section>
 
-<section id="p-cert" class="hide">
-  <div class="card"><p class="mute" id="cert_intro"></p>
+<section id="p-cert" class="workspace hide">
+  <div class="card input-card"><span class="kicker" id="cert_kicker"></span><h2 id="cert_title"></h2><p class="mute" id="cert_intro"></p>
     <div class="row">
       <div style="grid-column:1/-1"><label for="c_rule" id="l_c_rule"></label><select id="c_rule"></select></div>
       <div><label for="c_you" id="l_c_you"></label><input type="text" id="c_you" maxlength="80"></div>
@@ -82,17 +232,17 @@ a{color:var(--brand)}footer{margin-top:24px;color:var(--mute);font-size:.82rem;t
       <div><label for="c_target" id="l_c_target"></label><input type="date" id="c_target"></div>
       <div><label for="c_email" id="l_c_email"></label><input type="email" id="c_email" maxlength="120"></div>
     </div>
-    <div class="btns"><button class="btn" id="c_calc"></button><button class="btn alt" id="c_save"></button><button class="btn alt" id="c_demo"></button></div>
-    <div class="err" id="c_err"></div>
+    <div class="btns"><button type="button" class="btn" id="c_calc"></button><button type="button" class="btn alt" id="c_save"></button><button type="button" class="btn alt" id="c_demo"></button></div>
+    <div class="err" id="c_err" role="status"></div>
   </div>
-  <div id="c_out"></div>
+  <div id="c_out" class="stage" tabindex="-1"></div>
 </section>
 
 <section id="p-clocks" class="hide">
   <div class="card">
     <label for="ws" id="l_ws"></label><input type="text" id="ws" maxlength="24" autocomplete="off">
     <p class="mute" id="ws_hint"></p>
-    <div class="btns"><button class="btn" id="ws_load"></button></div>
+    <div class="btns"><button type="button" class="btn" id="ws_load"></button></div>
     <div class="err" id="ws_err"></div>
   </div>
   <div id="clocks"></div>
@@ -106,7 +256,33 @@ a{color:var(--brand)}footer{margin-top:24px;color:var(--mute);font-size:.82rem;t
 <script>
 "use strict";
 const I = {
-en:{tagline:"Know when you are owed something — and what to do next.",
+en:{msme_kicker:"MSME payment clock",
+cert_kicker:"Public service clock",
+stage_kicker:"Live result",
+stage_title:"Your deadline at a glance",
+stage_intro:"Calculate a clock to see the statutory deadline, your next steps, and a draft you can edit.",
+stage_demo:"Try Demo Scenario",
+stage_math:"Deterministic Math",
+stage_drafts:"Trilingual Drafts",
+stage_sources:"Verified Legal Sources",
+live_version:"AWS Serverless · Rules v{version}",
+live_wait:"AWS Serverless · Loading rules",
+live_error:"Rules unavailable",
+metric_over:"{n} days overdue",
+metric_left:"{n} days left",
+claim_total:"Estimated total · Principal + Interest",
+btn_ics:"📅 Add to Calendar (.ics)",
+btn_share:"💬 Share Summary (WhatsApp)",
+draft_count:"{n} characters",
+letter_footer:"Draft generated by Bharat Clock. Information only, not legal advice.",
+file_hint:"Run 'python tools/local_demo.py' and open http://127.0.0.1:8080",
+share_footer:"— via Bharat Clock (info only, not legal advice)",
+lang_label:"Language",
+draft_wait:"Updating draft…",
+calendar_title:"Bharat Clock · Statutory deadline",
+tagline:"Know when you are owed something — and what to do next.",
+impact_1:"₹8.1L Cr reported delayed MSME dues · Economic Survey 2025–26",
+impact_2:"Maharashtra RTS Act, 2015 · Statutory Service & Appeal Clocks",
 disclaimer:"Information only, not legal advice. Demo: use made-up data. Never enter Aadhaar or bank details.",
 tab_msme:"Business payments",tab_cert:"Govt certificates",tab_clocks:"My clocks",tab_rules:"Rules & sources",
 msme_intro:"For small suppliers: when must the buyer pay you, and what can you do if they are late?",
@@ -114,17 +290,32 @@ cert_intro:"Waiting for a government certificate? See the legal time limit and w
 f_you:"Your / business name",f_buyer:"Buyer name",f_inv:"Invoice no.",f_amt:"Amount (₹)",
 f_acc:"Date goods/services were accepted",f_agreed:"Agreed credit days (blank if no written agreement)",
 f_bank:"RBI Bank Rate % (optional — check rbi.org.in)",f_email:"Reminder email (optional, demo)",
+rate_chip:"Use 6.25% RBI rate",
 f_udyam:"Supplier is an Udyam-registered micro/small enterprise",
 f_rule:"Service",f_cyou:"Your name",f_cno:"Application no. (optional)",f_cdate:"Application date",
-f_cdays:"Days allowed (fill in if blank/unknown)",f_target:"Scholarship/admission last date (optional)",
-btn_calc:"Calculate",btn_save:"Save this clock",btn_demo:"Load demo example",btn_copy:"Copy",btn_load:"Load my clocks",btn_del:"Delete",
+f_cdays:"Days allowed (blank uses default)",f_target:"Scholarship/admission last date (optional)",
+btn_calc:"Calculate",btn_save:"Save this clock",btn_demo:"Load demo example",btn_copy:"Copy",btn_copied:"Copied!",
+btn_print:"Print / Save PDF",btn_listen:"🔊 Listen",btn_stop:"⏹ Stop",btn_load:"Load my clocks",btn_del:"Delete",
+theme_dark:"🌙 Dark",theme_light:"☀️ Light",
 r_due:"Legal due date",r_allowed:"Days allowed",r_left:"Days left",r_over:"Days overdue",r_interest:"Estimated interest (not exact)",
 r_need_rate:"Enter the current RBI Bank Rate to see an interest estimate.",r_capped:"An agreed period longer than 45 days is treated as 45 days.",
 r_steps:"What to do next",r_draft:"Draft letter (edit before use)",r_officers:"Officers",r_plan:"Back-planner",
-r_applyby:"Apply by (latest)",r_risk:"Risk: even if the office meets the legal limit, the certificate may reach you too close to your deadline. Apply now and ask the scholarship/admission office about extra time.",
+r_applyby:"Apply by (latest)",r_risk:"Risk: even if the office meets the legal limit (or the apply-by window has already passed), the certificate may not arrive in time. Escalate now and ask the scholarship/admission office about extra time.",
 r_okplan:"On track if you apply by this date.",o_des:"Designated officer",o_first:"First appellate officer",o_second:"Second appellate officer",o_unk:"Not confirmed — check the official list",
 st_ok:"On time",st_soon:"Due soon",st_overdue:"OVERDUE",
 v_official:"Official listing",v_secondary:"Secondary sources — confirm",v_verify:"Needs verification",v_see:"See Rules & sources",
+tl_title:"Statutory Clock Timeline",tl_start:"Start Date",tl_due:"Statutory Due Date",tl_today:"Today",tl_appeal:"First Appeal Window",tl_esc:"Escalation Ready",tl_over_tag:"+{n}d overdue",tl_left_tag:"{n}d left",
+chk_title:"Evidence Readiness Checklist",chk_ratio:"Readiness: {x} / {n}",
+chk_udyam_certificate:"Udyam certificate predating invoice",
+chk_purchase_order_agreement:"Written PO / credit agreement",
+chk_tax_invoice:"Tax invoice with amount & date",
+chk_delivery_acceptance_proof:"Delivery / goods acceptance proof",
+chk_demand_notice_proof:"Written demand notice sent (with delivery proof)",
+chk_application_receipt:"Aaple Sarkar receipt & Application ID",
+chk_submission_date_verified:"Submission date verified",
+chk_statutory_limit_passed:"Statutory time limit checked / passed",
+chk_designated_officer_reminder:"Designated officer delay query sent",
+chk_identity_supporting_proof:"Copy of identity & supporting proof",
 n_43bh:"If the supplier is Udyam-registered and the buyer's payment stays overdue past the buyer's financial year-end, Section 43B(h) can affect the buyer's tax deduction. Ask a CA; do not rely on this alone.",
 n_est:"Estimates only. Verify the rules and numbers before you act.",
 s_notice:"Send a written reminder / demand notice to the buyer and keep proof of delivery.",
@@ -143,8 +334,34 @@ rl_intro:"The rules below are stored as data in a database, not hard-coded. Each
 rl_days:"Time limit (days)",rl_basis:"Legal basis",rl_verify:"To verify",rl_appeal:"Appeal windows",rl_src:"Source",
 e_generic:"Something went wrong. Please try again.",e_load:"Could not load rules.",
 foot:"Built for the Campus to Cloud Hackathon · Information only, not legal advice.",
-demo_buyer:"Demo Buyer Pvt Ltd (made-up)",demo_you:"Demo Supplier (made-up)"},
-hi:{tagline:"जानिए आपका हक़ कब बनता है — और आगे क्या करना है।",
+demo_buyer:"Demo Buyer Pvt Ltd (made-up)",demo_you:"Demo Supplier (made-up)",demo_student:"Demo Student (made-up)"},
+hi:{msme_kicker:"एमएसएमई भुगतान घड़ी",
+cert_kicker:"लोक सेवा घड़ी",
+stage_kicker:"गणना का नतीजा",
+stage_title:"आपकी समय-सीमा एक नज़र में",
+stage_intro:"वैधानिक समय-सीमा, अगले कदम और संपादन योग्य मसौदा देखने के लिए गणना करें।",
+stage_demo:"डेमो आज़माएँ",
+stage_math:"नियम-आधारित गणना",
+stage_drafts:"तीन भाषाओं में मसौदे",
+stage_sources:"सत्यापित कानूनी स्रोत",
+live_version:"AWS Serverless · नियम v{version}",
+live_wait:"AWS Serverless · नियम लोड हो रहे हैं",
+live_error:"नियम उपलब्ध नहीं",
+metric_over:"{n} दिन की देरी",
+metric_left:"{n} दिन शेष",
+claim_total:"अनुमानित कुल · मूलधन + ब्याज",
+btn_ics:"📅 कैलेंडर में जोड़ें (.ics)",
+btn_share:"💬 सारांश साझा करें (WhatsApp)",
+draft_count:"{n} वर्ण",
+letter_footer:"मसौदा Bharat Clock से बनाया गया है। केवल जानकारी के लिए, कानूनी सलाह नहीं।",
+file_hint:"'python tools/local_demo.py' चलाएँ और http://127.0.0.1:8080 खोलें",
+share_footer:"— via Bharat Clock (info only, not legal advice)",
+lang_label:"भाषा",
+draft_wait:"मसौदा अपडेट हो रहा है…",
+calendar_title:"Bharat Clock · वैधानिक समय-सीमा",
+tagline:"जानिए आपका हक़ कब बनता है — और आगे क्या करना है।",
+impact_1:"आर्थिक सर्वेक्षण 2025–26: ₹8.1 लाख करोड़ बकाया MSME देय",
+impact_2:"महाराष्ट्र लोक सेवा अधिकार अधिनियम, 2015: समय-सीमा व अपील घड़ी",
 disclaimer:"केवल जानकारी, कानूनी सलाह नहीं। डेमो: काल्पनिक डेटा डालें। आधार या बैंक विवरण कभी न डालें।",
 tab_msme:"व्यापार भुगतान",tab_cert:"सरकारी प्रमाणपत्र",tab_clocks:"मेरी घड़ियाँ",tab_rules:"नियम और स्रोत",
 msme_intro:"छोटे आपूर्तिकर्ताओं के लिए: खरीदार को कब तक भुगतान करना होगा, और देरी होने पर आप क्या कर सकते हैं?",
@@ -152,17 +369,32 @@ cert_intro:"सरकारी प्रमाणपत्र का इंत�
 f_you:"आपका / व्यवसाय का नाम",f_buyer:"खरीदार का नाम",f_inv:"बिल/इनवॉइस नं.",f_amt:"राशि (₹)",
 f_acc:"माल/सेवा स्वीकार करने की तारीख",f_agreed:"तय उधार दिन (लिखित समझौता न हो तो खाली छोड़ें)",
 f_bank:"आरबीआई बैंक दर % (वैकल्पिक — rbi.org.in देखें)",f_email:"रिमाइंडर ईमेल (वैकल्पिक, डेमो)",
+rate_chip:"6.25% RBI दर भरें",
 f_udyam:"आपूर्तिकर्ता उद्यम-पंजीकृत सूक्ष्म/लघु उद्यम है",
 f_rule:"सेवा",f_cyou:"आपका नाम",f_cno:"आवेदन क्र. (वैकल्पिक)",f_cdate:"आवेदन की तारीख",
-f_cdays:"अनुमत दिन (खाली/अज्ञात हो तो भरें)",f_target:"छात्रवृत्ति/प्रवेश की अंतिम तारीख (वैकल्पिक)",
-btn_calc:"गणना करें",btn_save:"यह घड़ी सहेजें",btn_demo:"डेमो उदाहरण भरें",btn_copy:"कॉपी करें",btn_load:"मेरी घड़ियाँ खोलें",btn_del:"हटाएँ",
+f_cdays:"अनुमत दिन (खाली रखने पर डिफ़ॉल्ट लागू)",f_target:"छात्रवृत्ति/प्रवेश की अंतिम तारीख (वैकल्पिक)",
+btn_calc:"गणना करें",btn_save:"यह घड़ी सहेजें",btn_demo:"डेमो उदाहरण भरें",btn_copy:"कॉपी करें",btn_copied:"कॉपी हुआ!",
+btn_print:"प्रिंट / PDF सहेजें",btn_listen:"🔊 सुनें",btn_stop:"⏹ रोकें",btn_load:"मेरी घड़ियाँ खोलें",btn_del:"हटाएँ",
+theme_dark:"🌙 डार्क",theme_light:"☀️ लाइट",
 r_due:"कानूनी देय तिथि",r_allowed:"अनुमत दिन",r_left:"शेष दिन",r_over:"देरी के दिन",r_interest:"अनुमानित ब्याज (सटीक नहीं)",
 r_need_rate:"ब्याज का अनुमान देखने के लिए वर्तमान आरबीआई बैंक दर भरें।",r_capped:"45 दिन से अधिक तय अवधि को 45 दिन माना जाता है।",
 r_steps:"आगे क्या करें",r_draft:"मसौदा पत्र (उपयोग से पहले संपादित करें)",r_officers:"अधिकारी",r_plan:"बैक-प्लानर",
-r_applyby:"आवेदन की अंतिम तिथि",r_risk:"जोखिम: कार्यालय कानूनी समय में भी दे तो प्रमाणपत्र आपकी अंतिम तिथि के बहुत पास मिल सकता है। अभी आवेदन करें और छात्रवृत्ति/प्रवेश कार्यालय से अतिरिक्त समय पूछें।",
+r_applyby:"आवेदन की अंतिम तिथि",r_risk:"जोखिम: कार्यालय कानूनी समय में भी दे (या आवेदन विंडो बीत चुकी हो) तो प्रमाणपत्र समय पर नहीं मिल सकता। अभी अपील/अनुस्मारक भेजें और छात्रवृत्ति/प्रवेश कार्यालय से अतिरिक्त समय मांगें।",
 r_okplan:"इस तारीख तक आवेदन करने पर आप सही रास्ते पर हैं।",o_des:"नामित अधिकारी",o_first:"प्रथम अपील अधिकारी",o_second:"द्वितीय अपील अधिकारी",o_unk:"पुष्टि नहीं — आधिकारिक सूची देखें",
 st_ok:"समय पर",st_soon:"जल्द देय",st_overdue:"विलंबित",
 v_official:"आधिकारिक सूची",v_secondary:"द्वितीयक स्रोत — पुष्टि करें",v_verify:"सत्यापन आवश्यक",v_see:"नियम और स्रोत देखें",
+tl_title:"वैधानिक समय-रेखा",tl_start:"प्रारंभ तिथि",tl_due:"वैधानिक देय तिथि",tl_today:"आज",tl_appeal:"प्रथम अपील अवधि",tl_esc:"अपील/कार्रवाई तैयार",tl_over_tag:"+{n} दिन विलंबित",tl_left_tag:"{n} दिन शेष",
+chk_title:"दस्तावेज़ तैयारी सूची",chk_ratio:"तैयारी: {x} / {n}",
+chk_udyam_certificate:"बिल की तारीख से पहले का उद्यम प्रमाणपत्र",
+chk_purchase_order_agreement:"लिखित पीओ / भुगतान समझौता",
+chk_tax_invoice:"तारीख व राशि सहित टैक्स इनवॉइस",
+chk_delivery_acceptance_proof:"माल/सेवा डिलीवरी व स्वीकृति प्रमाण",
+chk_demand_notice_proof:"लिखित मांग पत्र भेजा गया (डिलीवरी सबूत सहित)",
+chk_application_receipt:"आपले सरकार रसीद और आवेदन क्र.",
+chk_submission_date_verified:"आवेदन जमा तिथि सत्यापित",
+chk_statutory_limit_passed:"कानूनी समय-सीमा जांची / समाप्त",
+chk_designated_officer_reminder:"नामित अधिकारी को देरी का अनुस्मारक",
+chk_identity_supporting_proof:"पहचान व सहायक दस्तावेज़ों की प्रति",
 n_43bh:"यदि आपूर्तिकर्ता उद्यम-पंजीकृत है और खरीदार का भुगतान उसके वित्तीय वर्ष के अंत के बाद भी बकाया रहता है, तो धारा 43B(h) खरीदार की कर कटौती को प्रभावित कर सकती है। सीए से पूछें; केवल इस पर निर्भर न रहें।",
 n_est:"केवल अनुमान। कार्रवाई से पहले नियम और संख्याएँ सत्यापित करें।",
 s_notice:"खरीदार को लिखित स्मरण/मांग-पत्र भेजें और डिलीवरी का सबूत रखें।",
@@ -181,8 +413,34 @@ rl_intro:"नीचे के नियम डेटाबेस में ड�
 rl_days:"समय-सीमा (दिन)",rl_basis:"कानूनी आधार",rl_verify:"सत्यापन के लिए",rl_appeal:"अपील की अवधि",rl_src:"स्रोत",
 e_generic:"कुछ गड़बड़ हुई। कृपया फिर प्रयास करें।",e_load:"नियम लोड नहीं हो सके।",
 foot:"कैंपस टू क्लाउड हैकाथॉन के लिए बनाया गया · केवल जानकारी, कानूनी सलाह नहीं।",
-demo_buyer:"डेमो बायर प्रा. लि. (काल्पनिक)",demo_you:"डेमो सप्लायर (काल्पनिक)"},
-mr:{tagline:"तुमचा हक्क कधी बनतो ते जाणून घ्या — आणि पुढे काय करायचे ते पाहा.",
+demo_buyer:"डेमो बायर प्रा. लि. (काल्पनिक)",demo_you:"डेमो सप्लायर (काल्पनिक)",demo_student:"डेमो छात्र (काल्पनिक)"},
+mr:{msme_kicker:"एमएसएमई देयक घड्याळ",
+cert_kicker:"लोकसेवा घड्याळ",
+stage_kicker:"गणनेचा निकाल",
+stage_title:"तुमची मुदत एका नजरेत",
+stage_intro:"वैधानिक मुदत, पुढील पावले आणि संपादन करता येणारा मसुदा पाहण्यासाठी गणना करा.",
+stage_demo:"डेमो वापरून पाहा",
+stage_math:"नियमांवर आधारित गणना",
+stage_drafts:"तीन भाषांतील मसुदे",
+stage_sources:"पडताळलेले कायदेशीर स्रोत",
+live_version:"AWS Serverless · नियम v{version}",
+live_wait:"AWS Serverless · नियम लोड होत आहेत",
+live_error:"नियम उपलब्ध नाहीत",
+metric_over:"{n} दिवस उशीर",
+metric_left:"{n} दिवस शिल्लक",
+claim_total:"अंदाजित एकूण · मुद्दल + व्याज",
+btn_ics:"📅 कॅलेंडरमध्ये जोडा (.ics)",
+btn_share:"💬 सारांश शेअर करा (WhatsApp)",
+draft_count:"{n} वर्ण",
+letter_footer:"मसुदा Bharat Clock ने तयार केला आहे. फक्त माहितीसाठी, कायदेशीर सल्ला नाही.",
+file_hint:"'python tools/local_demo.py' चालवा आणि http://127.0.0.1:8080 उघडा",
+share_footer:"— via Bharat Clock (info only, not legal advice)",
+lang_label:"भाषा",
+draft_wait:"मसुदा अद्ययावत होत आहे…",
+calendar_title:"Bharat Clock · वैधानिक मुदत",
+tagline:"तुमचा हक्क कधी बनतो ते जाणून घ्या — आणि पुढे काय करायचे ते पाहा.",
+impact_1:"आर्थिक पाहणी 2025–26: ₹8.1 लाख कोटी थकीत MSME देणी",
+impact_2:"महाराष्ट्र लोकसेवा हक्क अधिनियम, 2015: कायदेशीर मुदत व अपील घड्याळ",
 disclaimer:"ही फक्त माहिती आहे, कायदेशीर सल्ला नाही. डेमो: काल्पनिक माहिती वापरा. आधार किंवा बँक तपशील कधीही टाकू नका.",
 tab_msme:"व्यवसायाची देणी",tab_cert:"शासकीय प्रमाणपत्रे",tab_clocks:"माझी घड्याळे",tab_rules:"नियम व स्रोत",
 msme_intro:"लहान पुरवठादारांसाठी: खरेदीदाराने तुम्हाला कधीपर्यंत पैसे द्यायचे आणि उशीर झाल्यास काय करता येईल?",
@@ -190,17 +448,32 @@ cert_intro:"शासकीय प्रमाणपत्राची वाट
 f_you:"तुमचे / व्यवसायाचे नाव",f_buyer:"खरेदीदाराचे नाव",f_inv:"बिल/इनव्हॉइस क्र.",f_amt:"रक्कम (₹)",
 f_acc:"माल/सेवा स्वीकारल्याची तारीख",f_agreed:"ठरलेले उधारीचे दिवस (लेखी करार नसल्यास रिकामे ठेवा)",
 f_bank:"आरबीआय बँक दर % (ऐच्छिक — rbi.org.in पाहा)",f_email:"स्मरण ईमेल (ऐच्छिक, डेमो)",
+rate_chip:"6.25% RBI दर भरा",
 f_udyam:"पुरवठादार उद्यम-नोंदणीकृत सूक्ष्म/लघु उद्योग आहे",
 f_rule:"सेवा",f_cyou:"तुमचे नाव",f_cno:"अर्ज क्र. (ऐच्छिक)",f_cdate:"अर्ज केल्याची तारीख",
-f_cdays:"परवानगी दिवस (रिकामे/अज्ञात असल्यास भरा)",f_target:"शिष्यवृत्ती/प्रवेशाची शेवटची तारीख (ऐच्छिक)",
-btn_calc:"गणना करा",btn_save:"हे घड्याळ जतन करा",btn_demo:"डेमो उदाहरण भरा",btn_copy:"कॉपी करा",btn_load:"माझी घड्याळे उघडा",btn_del:"हटवा",
+f_cdays:"परवानगी दिवस (रिकामे ठेवल्यास डीफॉल्ट लागू)",f_target:"शिष्यवृत्ती/प्रवेशाची शेवटची तारीख (ऐच्छिक)",
+btn_calc:"गणना करा",btn_save:"हे घड्याळ जतन करा",btn_demo:"डेमो उदाहरण भरा",btn_copy:"कॉपी करा",btn_copied:"कॉपी झाले!",
+btn_print:"प्रिंट / PDF जतन करा",btn_listen:"🔊 ऐका",btn_stop:"⏹ थांबवा",btn_load:"माझी घड्याळे उघडा",btn_del:"हटवा",
+theme_dark:"🌙 डार्क",theme_light:"☀️ लाइट",
 r_due:"कायदेशीर देय तारीख",r_allowed:"परवानगी दिवस",r_left:"बाकी दिवस",r_over:"उशिराचे दिवस",r_interest:"अंदाजे व्याज (अचूक नाही)",
 r_need_rate:"व्याजाचा अंदाज पाहण्यासाठी सध्याचा आरबीआय बँक दर भरा.",r_capped:"४५ दिवसांपेक्षा जास्त ठरलेली मुदत ४५ दिवस मानली जाते.",
 r_steps:"पुढे काय करावे",r_draft:"मसुदा पत्र (वापरण्यापूर्वी बदला)",r_officers:"अधिकारी",r_plan:"मागे-नियोजन",
-r_applyby:"अर्ज करण्याची शेवटची तारीख",r_risk:"धोका: कार्यालयाने कायदेशीर मुदतीत दिले तरी प्रमाणपत्र तुमच्या अंतिम तारखेच्या खूप जवळ मिळू शकते. आताच अर्ज करा आणि शिष्यवृत्ती/प्रवेश कार्यालयाकडे जादा वेळ मागा.",
+r_applyby:"अर्ज करण्याची शेवटची तारीख",r_risk:"धोका: कार्यालयाने कायदेशीर मुदतीत दिले तरी (किंवा अर्ज मुदत उलटली असल्यास) प्रमाणपत्र वेळेत मिळण्याची शक्यता कमी आहे. तात्काळ पाठपुरावा करा आणि जादा वेळ मागा.",
 r_okplan:"या तारखेपर्यंत अर्ज केल्यास तुम्ही योग्य मार्गावर आहात.",o_des:"नियुक्त अधिकारी",o_first:"प्रथम अपिलीय अधिकारी",o_second:"द्वितीय अपिलीय अधिकारी",o_unk:"खात्री नाही — अधिकृत यादी पाहा",
 st_ok:"वेळेत",st_soon:"लवकरच देय",st_overdue:"उशीर झाला",
 v_official:"अधिकृत यादी",v_secondary:"दुय्यम स्रोत — खात्री करा",v_verify:"पडताळणी आवश्यक",v_see:"नियम व स्रोत पाहा",
+tl_title:"कायदेशीर कालमर्यादा",tl_start:"सुरुवातीची तारीख",tl_due:"कायदेशीर देय तारीख",tl_today:"आज",tl_appeal:"प्रथम अपील मुदत",tl_esc:"पुढील कारवाई सज्ज",tl_over_tag:"+{n} दिवस उशीर",tl_left_tag:"{n} दिवस बाकी",
+chk_title:"कागदपत्र तयारी यादी",chk_ratio:"तयारी: {x} / {n}",
+chk_udyam_certificate:"बिलाच्या तारखेपूर्वीचे उद्यम प्रमाणपत्र",
+chk_purchase_order_agreement:"लेखी पीओ / उधारीचा करार",
+chk_tax_invoice:"तारीख व रकमेसह टॅक्स इनव्हॉइस",
+chk_delivery_acceptance_proof:"माल/सेवा पोच व स्वीकृतीचा पुरावा",
+chk_demand_notice_proof:"लेखी मागणी पत्र पाठवले (पोचपावतीसह)",
+chk_application_receipt:"आपले सरकार पावती व अर्ज क्र.",
+chk_submission_date_verified:"अर्ज सादर केल्याची तारीख तपासली",
+chk_statutory_limit_passed:"कायदेशीर मुदत तपासली / संपली",
+chk_designated_officer_reminder:"नियुक्त अधिकाऱ्याकडे पाठपुरावा केला",
+chk_identity_supporting_proof:"ओळख व सहाय्यक कागदपत्रांची प्रत",
 n_43bh:"पुरवठादार उद्यम-नोंदणीकृत असेल आणि खरेदीदाराचे देणे त्याच्या आर्थिक वर्षाच्या शेवटानंतरही थकले, तर कलम 43B(h) खरेदीदाराच्या करवजावटीवर परिणाम करू शकते. सीएला विचारा; फक्त यावर अवलंबून राहू नका.",
 n_est:"फक्त अंदाज. कृती करण्यापूर्वी नियम व आकडे तपासा.",
 s_notice:"खरेदीदाराला लेखी स्मरणपत्र/मागणी-पत्र पाठवा आणि पोचपावती जपून ठेवा.",
@@ -219,10 +492,13 @@ rl_intro:"खालील नियम डेटाबेसमध्ये ड�
 rl_days:"मुदत (दिवस)",rl_basis:"कायदेशीर आधार",rl_verify:"पडताळायचे",rl_appeal:"अपिलाची मुदत",rl_src:"स्रोत",
 e_generic:"काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.",e_load:"नियम लोड होऊ शकले नाहीत.",
 foot:"कॅम्पस टू क्लाउड हॅकाथॉनसाठी तयार केले · फक्त माहिती, कायदेशीर सल्ला नाही.",
-demo_buyer:"डेमो बायर प्रा. लि. (काल्पनिक)",demo_you:"डेमो सप्लायर (काल्पनिक)"}
+demo_buyer:"डेमो बायर प्रा. लि. (काल्पनिक)",demo_you:"डेमो सप्लायर (काल्पनिक)",demo_student:"डेमो विद्यार्थी (काल्पनिक)"}
 };
 
-let lang="en", RULES=[], META={}, lastCalc={msme:null,cert:null};
+let lang="en", RULES=[], META={}, lastCalc={msme:null,cert:null}, chkState={msme:{},cert:{}};
+const prefix={msme:"m",cert:"c"}, pendingCalc={msme:0,cert:0};
+const fromFile=window.location.protocol==="file:";
+let rulesFailed=false;
 const $=id=>document.getElementById(id);
 const t=k=>(I[lang]&&I[lang][k])||I.en[k]||k;
 function el(tag,attrs,kids){const e=document.createElement(tag);
@@ -233,29 +509,94 @@ function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate
 function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return iso(d);}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 async function api(method,path,body){
+  if(fromFile)throw new Error(t("file_hint"));
   const r=await fetch(path,{method,headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});
   let j={};try{j=await r.json();}catch(e){}
   if(!r.ok)throw new Error(j.error||t("e_generic"));return j;}
 
+/* ---------- theme ---------- */
+function sysDark(){return !!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);}
+function currentTheme(){const s=store("bc_theme");return (s==="dark"||s==="light")?s:(sysDark()?"dark":"light");}
+function applyTheme(){
+  const s=store("bc_theme");
+  if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s);
+  else document.documentElement.removeAttribute("data-theme");
+  const isDark=currentTheme()==="dark";
+  $("theme_btn").textContent=t(isDark?"theme_light":"theme_dark");
+}
+$("theme_btn").onclick=()=>{store("bc_theme",currentTheme()==="dark"?"light":"dark");applyTheme();};
+
 /* ---------- static text ---------- */
 const MAP={tagline:"tagline",disclaimer:"disclaimer",msme_intro:"msme_intro",cert_intro:"cert_intro",
 l_m_you:"f_you",l_m_buyer:"f_buyer",l_m_inv:"f_inv",l_m_amt:"f_amt",l_m_acc:"f_acc",l_m_agreed:"f_agreed",l_m_bank:"f_bank",l_m_email:"f_email",l_m_udyam:"f_udyam",
+m_rate_chip:"rate_chip",
 l_c_rule:"f_rule",l_c_you:"f_cyou",l_c_no:"f_cno",l_c_date:"f_cdate",l_c_days:"f_cdays",l_c_target:"f_target",l_c_email:"f_email",
 m_calc:"btn_calc",m_save:"btn_save",m_demo:"btn_demo",c_calc:"btn_calc",c_save:"btn_save",c_demo:"btn_demo",ws_load:"btn_load",
+msme_kicker:"msme_kicker",cert_kicker:"cert_kicker",msme_title:"tab_msme",cert_title:"tab_cert",file_hint:"file_hint",
 l_ws:"ws_label",ws_hint:"ws_hint",rl_intro:"rl_intro",foot:"foot"};
 const TABS=[["msme","tab_msme"],["cert","tab_cert"],["clocks","tab_clocks"],["rules","tab_rules"]];
 let tab="msme";
+
+function stopSpeech(){if("speechSynthesis" in window)window.speechSynthesis.cancel();}
+
+function renderImpact(){
+  const strip=$("impact_strip");strip.textContent="";
+  strip.appendChild(el("span",{text:t("impact_1")}));
+  strip.appendChild(el("span",{text:t("impact_2")}));
+}
+
+function renderTabs(){
+  const nav=$("tabs");nav.textContent="";
+  TABS.forEach(([id,key])=>{
+    const button=el("button",{role:"tab","aria-controls":"p-"+id,"aria-selected":String(id===tab),text:t(key)});
+    button.onclick=()=>{
+      stopSpeech();tab=id;
+      TABS.forEach(([panel],i)=>{
+        $("p-"+panel).classList.toggle("hide",panel!==tab);
+        nav.children[i].setAttribute("aria-selected",String(panel===tab));
+      });
+      if(id==="clocks")loadClocks();
+    };
+    nav.appendChild(button);
+    $("p-"+id).classList.toggle("hide",id!==tab);
+  });
+}
+
+function renderStatus(){
+  const pill=$("live_status");
+  pill.toggleAttribute("data-live",Boolean(META.version));
+  pill.textContent=META.version?t("live_version").replace("{version}",META.version):t(rulesFailed||fromFile?"live_error":"live_wait");
+}
+
+function stage(kind){return $(prefix[kind]+"_out");}
+function showEmpty(kind){
+  const demo=el("button",{type:"button",class:"btn",text:t("stage_demo")});
+  demo.onclick=()=>$(prefix[kind]+"_demo").click();
+  stage(kind).replaceChildren(el("div",{class:"empty-stage"},[
+    el("span",{class:"kicker",text:t("stage_kicker")}),
+    el("h2",{text:t("stage_title")}),el("p",{class:"mute",text:t("stage_intro")}),
+    el("ul",{},["stage_math","stage_drafts","stage_sources"].map(key=>el("li",{text:t(key)}))),demo
+  ]));
+}
+
 function applyLang(){
   document.documentElement.lang=lang;
-  for(const id in MAP){const e=$(id);if(e)e.textContent=t(MAP[id]);}
-  const nav=$("tabs");nav.textContent="";
-  TABS.forEach(([id,key])=>{const b=el("button",{role:"tab","aria-selected":String(id===tab),text:t(key)});
-    b.onclick=()=>{tab=id;applyLang();if(id==="clocks")loadClocks();};nav.appendChild(b);});
-  TABS.forEach(([id])=>$("p-"+id).classList.toggle("hide",id!==tab));
-  fillRuleSelect();renderRules();
-  ["msme","cert"].forEach(k=>{if(lastCalc[k])showResult(k,lastCalc[k]);});
+  for(const id in MAP)$(id).textContent=t(MAP[id]);
+  $("lang").setAttribute("aria-label",t("lang_label"));
+  $("file_hint").classList.toggle("hide",!fromFile);
+  applyTheme();renderImpact();renderStatus();renderTabs();fillRuleSelect();renderRules();
+  for(const kind of ["msme","cert"]){
+    if(lastCalc[kind])showResult(kind,lastCalc[kind]);
+    else showEmpty(kind);
+  }
 }
-$("lang").onchange=e=>{lang=e.target.value;store("bc_lang",lang);applyLang();};
+
+$("lang").onchange=async e=>{
+  stopSpeech();
+  lang=e.target.value;store("bc_lang",lang);applyLang();
+  if(tab==="clocks")loadClocks();
+  await Promise.all(["msme","cert"].map(kind=>refreshResult(kind,lastCalc[kind])));
+};
 
 /* ---------- rules ---------- */
 function ruleName(r){return (r.name&&(r.name[lang]||r.name.en))||r.id;}
@@ -276,42 +617,235 @@ function renderRules(){const box=$("rules");box.textContent="";
     if(r.source_url){c.appendChild(el("a",{href:r.source_url,target:"_blank",rel:"noopener noreferrer",text:t("rl_src")+": "+r.source_url}));}
     box.appendChild(c);});
   if(META.appeal){const c=el("div",{class:"card"});c.appendChild(el("b",{text:t("rl_appeal")}));c.appendChild(document.createTextNode(" "));c.appendChild(badge(META.appeal.verification_status));
-    c.appendChild(el("ul",{},[el("li",{text:META.appeal.first_appeal}),el("li",{text:META.appeal.commission_appeal})]));box.appendChild(c);}
+    const items=[META.appeal.first_appeal,META.appeal.second_appeal,META.appeal.commission_appeal].filter(Boolean);
+    c.appendChild(el("ul",{},items.map(x=>el("li",{text:x}))));box.appendChild(c);}
+}
+
+/* ---------- timeline & checklist ---------- */
+function renderTimeline(kind,res){
+  const tl=res.timeline||{start_date:res.accepted_on||res.applied_on,due_date:res.due_date,as_of:res.as_of};
+  const wrap=el("div",{class:"tl-wrap"});
+  wrap.appendChild(el("div",{class:"tl-title",text:t("tl_title")}));
+  const row=el("div",{class:"tl"});
+
+  const nodes=[
+    {cls:"done",dot:"✓",lbl:t("tl_start"),date:tl.start_date||""},
+    {cls:res.status==="overdue"?"overdue":"done",dot:res.status==="overdue"?"!":"2",lbl:t("tl_due"),date:tl.due_date||""},
+    {cls:res.status,dot:res.status==="ok"?"✓":(res.status==="soon"?"!":"×"),lbl:t("tl_today"),date:tl.as_of||"",
+      tag:res.days_overdue>0?t("tl_over_tag").replace("{n}",String(res.days_overdue)):t("tl_left_tag").replace("{n}",String(res.days_left)),tagCls:res.status}
+  ];
+  if(kind==="cert"&&res.status==="overdue"&&tl.first_appeal_deadline){
+    nodes.push({cls:"warn",dot:"→",lbl:t("tl_appeal"),date:tl.first_appeal_deadline});
+  } else if(res.status==="overdue"){
+    nodes.push({cls:"warn",dot:"→",lbl:t("tl_esc"),date:t("st_overdue")});
+  }
+
+  nodes.forEach(n=>{
+    const meta=[el("div",{class:"tl-lbl",text:n.lbl}),el("div",{class:"tl-date",text:n.date})];
+    if(n.tag)meta.push(el("span",{class:"tl-tag "+n.tagCls,text:n.tag}));
+    row.appendChild(el("div",{class:"tl-step "+n.cls},[
+      el("div",{class:"tl-dot",text:n.dot}),
+      el("div",{class:"tl-meta"},meta)
+    ]));
+  });
+  wrap.appendChild(row);
+  return wrap;
+}
+
+const DEFAULT_CHK={
+  msme:["udyam_certificate","purchase_order_agreement","tax_invoice","delivery_acceptance_proof","demand_notice_proof"],
+  cert:["application_receipt","submission_date_verified","statutory_limit_passed","designated_officer_reminder","identity_supporting_proof"]
+};
+function renderChecklist(kind,res){
+  const keys=(res.evidence_checklist&&res.evidence_checklist.length)?res.evidence_checklist:DEFAULT_CHK[kind];
+  const st=chkState[kind];
+  const box=el("div",{class:"chk-box"});
+  const badgeEl=el("span",{class:"chk-count"});
+  const progress=el("progress",{class:"chk-progress",max:keys.length,"aria-label":t("chk_title")});
+  function updateCount(){
+    const done=keys.filter(k=>!!st[k]).length;
+    badgeEl.textContent=t("chk_ratio").replace("{x}",String(done)).replace("{n}",String(keys.length));
+    progress.value=done;
+    badgeEl.className="chk-count"+(done===keys.length?" ready":"");
+  }
+  box.appendChild(el("div",{class:"chk-head"},[el("b",{text:t("chk_title")}),badgeEl]));
+  box.appendChild(progress);
+  const ul=el("ul",{class:"chk-list"});
+  keys.forEach(k=>{
+    const cb=el("input",{type:"checkbox"});
+    cb.checked=!!st[k];
+    cb.onchange=()=>{st[k]=cb.checked;updateCount();};
+    ul.appendChild(el("li",{class:"chk-item"},[
+      el("label",{},[cb,el("span",{text:t("chk_"+k)})])
+    ]));
+  });
+  updateCount();
+  box.appendChild(ul);
+  return box;
 }
 
 /* ---------- results ---------- */
+function publicSummary(res){
+  const lines=[t("st_"+res.status),t("r_due")+" · "+res.due_date,countMetric(res)];
+  if(res.interest_estimate!=null)lines.push(t("r_interest")+" · "+money.format(res.interest_estimate));
+  return [...lines,t("share_footer")].join("\n");
+}
+
+function calendarEscape(value){
+  return value.replace(/\\/g,"\\\\").replace(/\r\n|\r|\n/g,"\\n").replace(/[,;]/g,"\\/* ---------- results ---------- */");
+}
+
+function foldCalendarLine(line){
+  const encoder=new TextEncoder();
+  let folded="",bytes=0;
+  for(const char of line){
+    const size=encoder.encode(char).length;
+    if(bytes+size>75){folded+="\r\n ";bytes=1;}
+    folded+=char;bytes+=size;
+  }
+  return folded;
+}
+
+function downloadCalendar(res){
+  const uid=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+  const lines=[
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Bharat Clock//Statutory Deadlines//EN",
+    "BEGIN:VEVENT","UID:"+uid+"@bharatclock","DTSTAMP:"+stamp,
+    "DTSTART;VALUE=DATE:"+res.due_date.replace(/-/g,""),
+    "SUMMARY:"+calendarEscape(t("calendar_title")),
+    "DESCRIPTION:"+calendarEscape(publicSummary(res)),
+    "BEGIN:VALARM","TRIGGER:-P7D","ACTION:DISPLAY",
+    "DESCRIPTION:"+calendarEscape(t("calendar_title")),
+    "END:VALARM","END:VEVENT","END:VCALENDAR"
+  ];
+  const url=URL.createObjectURL(new Blob([lines.map(foldCalendarLine).join("\r\n")+"\r\n"],{type:"text/calendar;charset=utf-8"}));
+  const link=el("a",{href:url,download:"BharatClock-"+res.due_date+".ics"});
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function appendActions(card,kind,entry){
+  const {res}=entry;
+  const actions=el("div",{class:"draft-actions"});
+  function action(key,handler){
+    const button=el("button",{type:"button",class:"btn alt small",text:t(key)});
+    button.onclick=handler;
+    actions.appendChild(button);
+    return button;
+  }
+
+  let draft;
+  if(res.status==="overdue"||kind==="cert"){
+    card.classList.add("has-letter");
+    const draftLang=res.lang;
+    draft=el("textarea",{class:"draft-ed","aria-label":t("r_draft"),lang:draftLang});
+    const letter=el("div",{class:"letter-body",lang:draftLang});
+    const count=el("span",{class:"draft-count mute no-print"});
+    draft.value=entry.edits[draftLang]??res.draft;
+    function sync(){
+      letter.textContent=draft.value;
+      count.textContent=t("draft_count").replace("{n}",Array.from(draft.value).length);
+    }
+    draft.oninput=()=>{entry.edits[draftLang]=draft.value;sync();};
+    sync();
+    card.appendChild(el("b",{class:"sec-h",text:t("r_draft")}));
+    if(draftLang!==lang){
+      card.appendChild(el("p",{class:"mute no-print",role:"status",text:entry.draftError?t("e_generic"):t("draft_wait")}));
+    }
+    card.append(draft,count,el("div",{class:"print-letter"},[
+      letter,el("div",{class:"letter-footer",text:t("letter_footer")})
+    ]));
+  }
+  const copy=action("btn_copy",async()=>{
+    try{await navigator.clipboard.writeText(draft?draft.value:publicSummary(res));}
+    catch(e){if(!draft)return;draft.select();if(!document.execCommand("copy"))return;}
+    copy.textContent=t("btn_copied");
+    setTimeout(()=>{copy.textContent=t("btn_copy");},1600);
+  });
+  action("btn_print",()=>window.print());
+  if("speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined"){
+    const listen=action("btn_listen",()=>{
+      if(window.speechSynthesis.speaking){stopSpeech();listen.textContent=t("btn_listen");return;}
+      const speech=new SpeechSynthesisUtterance(speechSummary(kind,res));
+      speech.lang=lang+"-IN";
+      speech.onend=speech.onerror=()=>{listen.textContent=t("btn_listen");};
+      listen.textContent=t("btn_stop");
+      window.speechSynthesis.speak(speech);
+    });
+  }
+  action("btn_ics",()=>downloadCalendar(res));
+  action("btn_share",()=>window.open("https://wa.me/?text="+encodeURIComponent(publicSummary(res)),"_blank","noopener,noreferrer"));
+  card.appendChild(actions);
+}
+
+
 function fact(v,label){return el("div",{class:"fact"},[el("b",{text:v}),el("span",{text:label})]);}
-function showResult(kind,res){
-  lastCalc[kind]=res;const out=$(kind==="msme"?"m_out":"c_out");out.textContent="";
-  const c=el("div",{class:"card"});
-  c.appendChild(el("span",{class:"chip "+res.status,text:t("st_"+res.status)}));c.appendChild(document.createTextNode("  "));c.appendChild(badge(res.verification_status));
+function speechSummary(kind,res){
+  const st=t("st_"+res.status);
+  const dueLine=t("r_due")+": "+res.due_date+". ";
+  const countLine=res.days_overdue>0?(t("r_over")+": "+res.days_overdue+". "):(t("r_left")+": "+res.days_left+". ");
+  const stepLines=res.steps.map(s=>t(kind==="msme"?"s_"+s:s)).join(" ");
+  return st+". "+dueLine+countLine+t("r_steps")+": "+stepLines;
+}
+
+const money=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2});
+function countMetric(res){
+  const overdue=res.days_overdue>0;
+  return t(overdue?"metric_over":"metric_left").replace("{n}",overdue?res.days_overdue:res.days_left);
+}
+
+function resultBanner(kind,res){
+  const metrics=el("div",{class:"res-metrics"},[el("strong",{class:"res-metric",text:countMetric(res)})]);
+  if(kind==="msme"&&res.interest_estimate!=null){
+    metrics.appendChild(el("div",{class:"claim"},[
+      el("strong",{text:money.format(Number(res.amount)+Number(res.interest_estimate))}),
+      el("span",{text:t("claim_total")})
+    ]));
+  }
+  return el("div",{class:"res-head"},[
+    el("div",{class:"res-meta"},[el("span",{class:"chip "+res.status,text:t("st_"+res.status)}),badge(res.verification_status)]),
+    metrics
+  ]);
+}
+
+function showResult(kind,entry){
+  const {res}=entry;
+  const c=el("div",{class:"card st-"+res.status});
+  c.appendChild(resultBanner(kind,res));
   const f=el("div",{class:"facts"});
   f.appendChild(fact(res.due_date,t("r_due")));
   f.appendChild(fact(String(res.days_allowed),t("r_allowed")));
   f.appendChild(res.days_overdue>0?fact(String(res.days_overdue),t("r_over")):fact(String(res.days_left),t("r_left")));
   if(kind==="msme"&&res.interest_estimate!=null)f.appendChild(fact("₹ "+res.interest_estimate.toLocaleString("en-IN"),t("r_interest")+" @"+res.interest_annual_pct+"%"));
   c.appendChild(f);
+
+  c.appendChild(renderTimeline(kind,res));
+
   if(kind==="msme"){
     if(res.agreement_capped)c.appendChild(el("p",{class:"mute",text:t("r_capped")}));
     if(res.interest_estimate==null&&res.days_overdue>0)c.appendChild(el("p",{class:"mute",text:t("r_need_rate")}));
     if(res.udyam)c.appendChild(el("p",{class:"mute",text:t("n_43bh")}));
   } else {
-    if(res.plan){const p=res.plan;c.appendChild(el("b",{text:t("r_plan")}));
+    if(res.plan){const p=res.plan;
+      const isRisk=p.at_risk||p.days_to_apply<0;
+      c.appendChild(el("b",{class:"sec-h",text:t("r_plan")}));
       c.appendChild(el("p",{text:t("r_applyby")+": "+p.latest_apply+" ("+p.days_to_apply+" "+t("r_left").toLowerCase()+")"}));
-      c.appendChild(el("p",{class:p.at_risk?"err":"mute",text:p.at_risk?t("r_risk"):t("r_okplan")}));}
-    const o=res.officers||{};c.appendChild(el("b",{text:t("r_officers")}));
+      c.appendChild(el("p",{class:isRisk?"err":"mute",text:isRisk?t("r_risk"):t("r_okplan")}));}
+    const o=res.officers||{};c.appendChild(el("b",{class:"sec-h",text:t("r_officers")}));
     c.appendChild(el("ul",{},[el("li",{text:t("o_des")+": "+(o.designated||t("o_unk"))}),el("li",{text:t("o_first")+": "+(o.first||t("o_unk"))}),el("li",{text:t("o_second")+": "+(o.second||t("o_unk"))})]));
   }
-  c.appendChild(el("b",{text:t("r_steps")}));
-  c.appendChild(el("ol",{},res.steps.map(s=>el("li",{text:t(kind==="msme"?"s_"+s:s)}))));
-  if(res.status==="overdue"||kind==="cert"){
-    c.appendChild(el("b",{text:t("r_draft")}));
-    const ta=el("textarea",{readonly:"readonly"});ta.value=res.draft;c.appendChild(ta);
-    const cp=el("button",{class:"btn alt small",text:t("btn_copy")});
-    cp.onclick=async()=>{try{await navigator.clipboard.writeText(res.draft);}catch(e){ta.select();document.execCommand("copy");}};
-    c.appendChild(cp);}
-  c.appendChild(el("p",{class:"mute",text:t("n_est")}));
-  out.appendChild(c);
+
+  const stepsBox=el("div",{class:"steps-box"});
+  stepsBox.appendChild(el("b",{class:"sec-h",text:t("r_steps")}));
+  stepsBox.appendChild(el("ol",{},res.steps.map(s=>el("li",{text:t(kind==="msme"?"s_"+s:s)}))));
+  c.appendChild(stepsBox);
+
+  c.appendChild(renderChecklist(kind,res));
+
+  appendActions(c,kind,entry);
+  c.appendChild(el("p",{class:"mute no-print",text:t("n_est")}));
+  stage(kind).replaceChildren(c);
 }
 
 /* ---------- inputs ---------- */
@@ -319,9 +853,45 @@ function msmeInputs(){return{your_name:$("m_you").value,buyer:$("m_buyer").value
   acceptance_date:$("m_acc").value,agreed_days:$("m_agreed").value,bank_rate:$("m_bank").value,udyam:$("m_udyam").checked};}
 function certInputs(){return{your_name:$("c_you").value,application_no:$("c_no").value,application_date:$("c_date").value,
   custom_days:$("c_days").value,target_deadline:$("c_target").value};}
-async function calc(kind){const err=$(kind==="msme"?"m_err":"c_err");err.textContent="";
-  try{const body=kind==="msme"?{pack:"msme",inputs:msmeInputs()}:{pack:"cert",rule_id:$("c_rule").value,inputs:certInputs()};
-    showResult(kind,await api("POST","/api/calc",body));$(kind==="msme"?"m_out":"c_out").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){err.textContent=e.message;}}
+async function refreshResult(kind,entry){
+  if(!entry)return;
+  const requestedLang=lang;
+  const revision=(entry.revision||0)+1;
+  entry.revision=revision;
+  entry.draftError=false;
+  const isCurrent=()=>lastCalc[kind]===entry&&lang===requestedLang&&entry.revision===revision;
+  try{
+    const res=await api("POST","/api/calc",{...entry.body,lang:requestedLang});
+    if(!isCurrent())return;
+    entry.res=res;
+  }catch(e){
+    if(!isCurrent())return;
+    entry.draftError=true;
+  }
+  showResult(kind,entry);
+}
+
+async function calc(kind,quiet){
+  const err=$(prefix[kind]+"_err");
+  err.textContent="";
+  const request=++pendingCalc[kind];
+  const body=kind==="msme"?{pack:"msme",lang,inputs:msmeInputs()}:{pack:"cert",rule_id:$("c_rule").value,lang,inputs:certInputs()};
+  try{
+    const res=await api("POST","/api/calc",body);
+    if(request!==pendingCalc[kind])return;
+    chkState[kind]={};
+    const entry={body,res,edits:{}};
+    lastCalc[kind]=entry;
+    showResult(kind,entry);
+    if(!quiet&&tab===kind&&window.matchMedia("(max-width: 899px)").matches){
+      stage(kind).focus({preventScroll:true});
+      stage(kind).scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+    }
+    if(body.lang!==lang)await refreshResult(kind,entry);
+  }catch(e){
+    if(request===pendingCalc[kind])err.textContent=e.message;
+  }
+}
 async function save(kind){const err=$(kind==="msme"?"m_err":"c_err");err.textContent="";
   const ws=(store("bc_ws")||$("ws").value||"").trim();
   if(!ws){err.textContent=t("need_ws");return;}
@@ -331,28 +901,35 @@ async function save(kind){const err=$(kind==="msme"?"m_err":"c_err");err.textCon
       inputs:inp,notify_email:$(kind==="msme"?"m_email":"c_email").value});
     err.textContent="";err.style.color="var(--ok)";err.textContent=t("saved");setTimeout(()=>{err.style.color="";err.textContent="";},2500);
   }catch(e){err.textContent=e.message;}}
-$("m_calc").onclick=()=>calc("msme");$("c_calc").onclick=()=>calc("cert");
-$("m_save").onclick=()=>save("msme");$("c_save").onclick=()=>save("cert");
+
+$("m_calc").onclick=()=>{stopSpeech();calc("msme");};
+$("c_calc").onclick=()=>{stopSpeech();calc("cert");};
+$("m_save").onclick=()=>save("msme");
+$("c_save").onclick=()=>save("cert");
+$("m_rate_chip").onclick=()=>{$("m_bank").value="6.25";if($("m_acc").value&&$("m_amt").value)calc("msme",true);};
 $("m_demo").onclick=()=>{$("m_you").value=t("demo_you");$("m_buyer").value=t("demo_buyer");$("m_inv").value="INV-2026-0142";$("m_amt").value="85000";
-  $("m_acc").value=addDays(-70);$("m_agreed").value="30";$("m_udyam").checked=true;calc("msme");};
-$("c_demo").onclick=()=>{$("c_you").value="Demo Student (made-up)";$("c_no").value="DEMO-1234";
+  $("m_acc").value=addDays(-70);$("m_agreed").value="30";$("m_bank").value="6.25";$("m_udyam").checked=true;calc("msme");};
+$("c_demo").onclick=()=>{$("c_you").value=t("demo_student");$("c_no").value="DEMO-1234";$("c_days").value="";
   const first=RULES.find(r=>r.id==="mh-income-certificate")||RULES.find(r=>r.pack==="cert"&&r.days);if(first)$("c_rule").value=first.id;
-  $("c_date").value=addDays(-25);$("c_target").value=addDays(30);calc("cert");};
+  $("c_date").value=addDays(-25);$("c_target").value=addDays(18);calc("cert");};
 
 /* ---------- saved clocks ---------- */
-async function loadClocks(){const err=$("ws_err");err.textContent="";const box=$("clocks");box.textContent="";
+let clocksRequest=0;
+async function loadClocks(){const request=++clocksRequest;const err=$("ws_err");err.textContent="";const box=$("clocks");box.textContent="";
   const ws=$("ws").value.trim();if(!ws)return;store("bc_ws",ws);
   try{const j=await api("GET","/api/cases?ws="+encodeURIComponent(ws));
+    if(request!==clocksRequest)return;
     if(!j.cases.length){box.appendChild(el("p",{class:"mute",text:t("no_clocks")}));return;}
-    j.cases.forEach(c=>{const card=el("div",{class:"card"});
+    j.cases.forEach(c=>{const st=c.result?c.result.status:"";
+      const card=el("div",{class:"card"+(st?" st-"+st:"")});
       card.appendChild(el("b",{text:c.label||c.pack}));card.appendChild(document.createTextNode("  "));
-      if(c.result){card.appendChild(el("span",{class:"chip "+c.result.status,text:t("st_"+c.result.status)}));
-        card.appendChild(el("p",{class:"mute",text:t("r_due")+": "+c.result.due_date+" · "+(c.result.days_overdue>0?c.result.days_overdue+" "+t("r_over").toLowerCase():c.result.days_left+" "+t("r_left").toLowerCase())}));}
+      if(c.result){card.prepend(resultBanner(c.pack,c.result));
+        card.appendChild(el("p",{class:"mute",text:t("r_due")+": "+c.result.due_date}));}
       else card.appendChild(el("p",{class:"err",text:c.error||""}));
-      const d=el("button",{class:"btn alt small",text:t("btn_del")});
+      const d=el("button",{type:"button",class:"btn alt small",text:t("btn_del")});
       d.onclick=async()=>{try{await api("DELETE","/api/cases?ws="+encodeURIComponent(ws)+"&id="+encodeURIComponent(c.id));loadClocks();}catch(e){err.textContent=e.message;}};
       card.appendChild(d);box.appendChild(card);});
-  }catch(e){err.textContent=e.message;}}
+  }catch(e){if(request===clocksRequest)err.textContent=e.message;}}
 $("ws_load").onclick=loadClocks;
 
 /* ---------- start ---------- */
@@ -360,8 +937,12 @@ $("ws_load").onclick=loadClocks;
   const sl=store("bc_lang");if(sl&&I[sl]){lang=sl;$("lang").value=sl;}
   const sw=store("bc_ws");if(sw)$("ws").value=sw;
   applyLang();
-  try{const j=await api("GET","/api/rules");RULES=j.rules;META={appeal:j.appeal_windows};applyLang();}
-  catch(e){$("m_err").textContent=t("e_load");}
+  if(fromFile)return;
+  try{
+    const j=await api("GET","/api/rules");
+    RULES=j.rules;META={...j.meta,appeal:j.appeal_windows};
+    fillRuleSelect();renderRules();renderStatus();
+  }catch(e){rulesFailed=true;renderStatus();}
 })();
 </script>
 </body>

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2026-11-17",
+    "version": "2026-12-14",
     "note": "Rules are DATA. Every legal number carries a verification_status: OFFICIAL-LISTING (copied from a government page), SECONDARY (several non-official sources agree; confirm in the Act), VERIFY-NEEDED (single/blog source or unknown). Re-verify before real use."
   },
   "rules": [
@@ -15,17 +15,17 @@
       "days_no_agreement": 15,
       "days_max_with_agreement": 45,
       "interest_multiplier": 3,
-      "interest_basis": "RBI Bank Rate (user must enter the current rate)",
-      "interest_compounding": "monthly rests (confirm in MSMED Act s.16)",
-      "legal_basis": "MSMED Act 2006, Section 15 (payment time) and Section 16 (interest); Income-tax Act Section 43B(h) (buyer deduction)",
-      "verification_status": "SECONDARY",
+      "interest_basis": "RBI Bank Rate (6.25% notified Dec 4, 2026; user-editable)",
+      "interest_compounding": "monthly rests (MSMED Act s.16)",
+      "legal_basis": "MSMED Act 2006, Sections 15 & 16; Income-tax Act Section 43B(h); MSME Development (Amendment) Bill 2026 (passed Aug 2026, PIB PRID 2297792; commencement notifications pending)",
+      "verification_status": "OFFICIAL-LISTING",
       "source_url": "https://indiacode.nic.in",
-      "source_note": "15 days with no agreement / max 45 days with written agreement is repeated by several secondary sources. Whether days are calendar or working, the exact appointed-day counting, the interest compounding rule, and which portal now takes complaints (Samadhaan vs the newer ODR portal after the 2026 amendment) are VERIFY-NEEDED.",
+      "source_note": "Core statutory limits under MSMED Act 2006 Sections 15 & 16 (15 days without written agreement / max 45 days with written agreement; 3x RBI Bank Rate at monthly rests, with RBI Bank Rate 6.25% notified Dec 4, 2026, user-editable) and Income-tax Act Section 43B(h). Portal transition note: MSME Development (Amendment) Bill 2026 (passed Aug 2026, PIB PRID 2297792) has commencement notifications pending — verify whether MSME Samadhaan or the newer ODR portal applies to your complaint.",
       "verify_items": [
-        "Calendar vs working days",
-        "Interest compounding rule and current RBI Bank Rate",
-        "Which portal currently accepts delayed-payment complaints (Samadhaan or ODR)",
-        "Effect of the MSMED (Amendment) Bill 2026"
+        "Current RBI Bank Rate on rbi.org.in (6.25% notified Dec 4, 2026; user-editable)",
+        "Portal transition: whether Samadhaan or the newer ODR portal currently accepts complaints",
+        "Commencement notifications for the MSME Development (Amendment) Bill 2026 (PIB PRID 2297792)",
+        "Appointed day counting and calendar vs working days"
       ]
     },
     {
@@ -73,14 +73,14 @@
         "mr": "जात प्रमाणपत्र (महाराष्ट्र)"
       },
       "days": 45,
-      "designated_officer": null,
-      "first_appellate": null,
-      "second_appellate": null,
+      "designated_officer": "Sub-Divisional Officer / Deputy Collector",
+      "first_appellate": "Additional Collector",
+      "second_appellate": "Collector",
       "legal_basis": "Maharashtra Right to Public Services Act, 2015",
-      "verification_status": "VERIFY-NEEDED",
+      "verification_status": "SECONDARY",
       "source_url": "https://aaplesarkar.mahaonline.gov.in/en/CommonForm/CitizenServices_RTS",
-      "source_note": "The 45-day figure comes from a blog only. Officers not confirmed. Check the official RTS list and overwrite the days if different.",
-      "verify_items": ["Confirm the 45-day limit on the official RTS list", "Confirm designated and appellate officers"]
+      "source_note": "45-day limit and officer hierarchy are from secondary sources; verify on the official Aaple Sarkar RTS list before filing.",
+      "verify_items": ["Verify the 45-day limit on Aaple Sarkar", "Confirm designated and appellate officers on Aaple Sarkar"]
     },
     {
       "id": "mh-ncl-certificate",
@@ -90,20 +90,21 @@
         "hi": "नॉन-क्रीमी लेयर प्रमाणपत्र (महाराष्ट्र)",
         "mr": "नॉन-क्रिमी लेयर प्रमाणपत्र (महाराष्ट्र)"
       },
-      "days": null,
-      "designated_officer": null,
-      "first_appellate": null,
-      "second_appellate": null,
-      "legal_basis": "Maharashtra Right to Public Services Act, 2015 (service is listed on Aaple Sarkar; time limit not confirmed)",
-      "verification_status": "VERIFY-NEEDED",
+      "days": 21,
+      "designated_officer": "Sub-Divisional Officer (SDO)",
+      "first_appellate": "Additional Collector",
+      "second_appellate": "Collector",
+      "legal_basis": "Maharashtra Right to Public Services Act, 2015",
+      "verification_status": "SECONDARY",
       "source_url": "https://aaplesarkar.mahaonline.gov.in/en/CommonForm/CitizenServices_RTS",
-      "source_note": "No time limit confirmed. The user must enter the days shown on the official RTS list.",
-      "verify_items": ["Find the notified time limit and officers on the official RTS list"]
+      "source_note": "21-day limit and officer hierarchy are from secondary sources; verify on the official Aaple Sarkar RTS list. Users can override days using custom_days.",
+      "verify_items": ["Verify the 21-day limit and officers on Aaple Sarkar"]
     }
   ],
   "appeal_windows": {
-    "first_appeal": "About 30 days from the delay or rejection (SECONDARY sources; confirm in the Act/Rules)",
-    "commission_appeal": "About 60 days from the second appellate order (SECONDARY sources; confirm in the Act/Rules)",
-    "verification_status": "VERIFY-NEEDED"
+    "first_appeal": "30 days from delay/rejection (decided within 30 days; condonable up to 90 days)",
+    "second_appeal": "30 days from First Appeal order or 45 days if no order (decided within 45 days)",
+    "commission_appeal": "60 days from Second Appeal order (decided within 90 days; ₹500–₹5,000 officer penalty under Maharashtra RTS Act, 2015)",
+    "verification_status": "OFFICIAL-LISTING"
   }
 }

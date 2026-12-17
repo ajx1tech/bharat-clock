@@ -1,56 +1,47 @@
 # Bharat Clock
 
-**Know when you are owed something, and what to do next.**
-A rules-driven deadline-and-escalation engine for Indian citizens and small businesses, built for the *Campus to Cloud Hackathon sponsored by AWS* (Techfest, IIT Bombay).
+Bharat Clock helps small suppliers and Maharashtra residents find a statutory deadline, see their next steps, and prepare a letter. Built for Demo Day at the Campus to Cloud Hackathon sponsored by AWS, Techfest, IIT Bombay.
 
-> Information only, not legal advice. The live demo uses made-up data. Never enter Aadhaar or bank details.
+| Demo Day | Details |
+| --- | --- |
+| Team | **noskills** (`TM-489EDD1DD7B`) |
+| Team leader | **Ajit Sharma** (`@ajx1tech`) |
+| Live demo | [Open Bharat Clock](https://2g32y7s6zghotihhpjvohtvpdy0fxlvu.lambda-url.ap-southeast-2.on.aws/) |
+| AWS region | Prototype deployed in `ap-southeast-2` (Sydney). Production target is `ap-south-1` (Mumbai). |
 
-## The problem
-- **Small suppliers wait too long to be paid.** Indian law already limits how long a buyer can take to pay a micro or small enterprise (15 days with no agreement, up to 45 days with a written agreement, under the MSMED Act). Reports put the money stuck in delayed payments at lakhs of crores of rupees, but a small shopkeeper or manufacturer rarely knows the exact due date, the interest they can claim, or the next step.
-- **Citizens wait on government certificates.** Maharashtra's Right to Public Services Act sets time limits and a three-level appeal route (for example 15 days for an income certificate). Students need these certificates for scholarships and admissions, but most people never see the clock or the ladder.
+> Information only, not legal advice. Use made-up data in the demo. Keep Aadhaar, bank details, and other sensitive information out of demo inputs.
 
-## What it does
-| Pack | You enter | You get |
-|---|---|---|
-| **Business payments** | invoice, acceptance date, agreed credit days | legal due date, days overdue, interest **estimate** (you supply the RBI Bank Rate), Section 43B(h) note, escalation steps, a ready demand-notice draft |
-| **Govt certificates (Maharashtra)** | service + application date (+ optional scholarship/admission deadline) | due date, countdown, designated/appellate officers, **back-planner** ("apply by this date"), first-appeal draft |
+## What to show at Demo Day
 
-Extras: English / Hindi / Marathi UI, saved "clocks" per workspace code, optional email reminders, and a **Rules & sources** tab that shows every rule with its source and a verification badge.
+Open either clock and select **Try Demo Scenario**.
 
-## Why it is different
-1. **Rules are data, not code.** Every rule lives in DynamoDB with its source URL and a status (`OFFICIAL-LISTING`, `SECONDARY`, `VERIFY-NEEDED`). Adding a new service or state means adding a record. Bumping `meta.version` in `rules.json` re-seeds the table automatically.
-2. **No AI decides a date or a legal number.** All calculations are deterministic and unit-tested.
-3. **Honest by design.** Unverified rules are labelled as such in the UI.
+- **Business payments** displays the payment due date, days overdue, estimated interest when a bank rate is supplied, and escalation steps. Overdue results include an editable demand letter.
+- **Government certificates** displays the Maharashtra service deadline, officers and appeal steps, and an editable letter. An optional scholarship or admission deadline shows when to apply.
+- Switch between **English, हिन्दी, and मराठी** to see the interface and editable draft in the selected language. The statutory timeline shows the clock at a glance, and the evidence checklist tracks which documents are ready.
+- Download an **`.ics` calendar event** with a seven-day reminder, share a summary on **WhatsApp**, **Print / Save PDF**, or use **Listen** for a voice readout on supported browsers. The WhatsApp summary excludes reminder email addresses.
 
 ## Architecture
-![architecture](docs/architecture.png)
 
-One AWS Lambda function serves the web app and the JSON API through a **Lambda Function URL**. **DynamoDB** (single table) stores rules and saved clocks. **EventBridge** triggers a daily reminder job; **SES** sends optional emails. **CloudWatch** holds logs. Everything runs on the AWS Free plan in one region.
-Deliberately **not** used: Textract, Transcribe, Translate (Paid-plan only).
+One AWS Lambda serves the vanilla single-file UI and JSON API through a Function URL. The `BharatClock` DynamoDB table stores rules and saved clocks. EventBridge and SES support optional email reminders. The project targets the AWS Free plan.
 
-## Files
-| File | Purpose |
-|---|---|
-| `lambda_function.py` | Web app host + API + clock engine + reminders |
-| `index.html` | Single-page app (EN/HI/MR) |
-| `rules.json` | Seed rules with sources and verification status |
-| `tests/test_local.py` | 17 automated tests using moto (mock AWS) |
+The deterministic rules-as-data engine uses [rules.json](rules.json) version `2026-12-14`. The seed includes source links and verification statuses and is reloaded when its version changes. The engine computes due dates and estimates without AI. The **Rules & sources** tab shows each rule’s verification status. Verify sources marked for review before relying on them.
 
-## Run the tests
+## Run locally
+
+Use Python 3.12, the same version used by CI.
+
 ```bash
-pip install boto3 moto pytest
-python -m pytest -q tests/test_local.py
+python -m pip install boto3 moto pytest
+python tools/local_demo.py
 ```
 
-## Deploy (AWS console, about 30 minutes)
-1. DynamoDB: create table `BharatClock`, partition key `pk` (String), sort key `sk` (String), on-demand.
-2. Lambda: create function (Python 3.12), upload `bharat-clock-lambda.zip` (files at the zip root), handler `lambda_function.lambda_handler`, env var `TABLE_NAME=BharatClock`, timeout 10 s, memory 256 MB.
-3. Add an inline IAM policy allowing `dynamodb:GetItem, PutItem, DeleteItem, Query, Scan, BatchWriteItem` on the table.
-4. Enable a **Function URL** with auth type `NONE`, then open it.
-5. Optional reminders: EventBridge schedule with input `{"action":"reminders"}`, set `SES_SENDER` to a verified SES address.
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The local server runs the Lambda handler with a mocked DynamoDB table and seeded rules, so it requires no live AWS resources.
 
-## Known limits
-- Some legal values are secondary-source and flagged `VERIFY-NEEDED` until checked against the official Act, Rules or notified list.
-- Interest is an estimate, and the user supplies the current RBI Bank Rate.
-- The workspace code is a demo convenience, not real authentication. Use synthetic data only.
-- The app does not connect to any government portal and cannot file complaints for you.
+## Test and build
+
+```bash
+pytest -q
+python scripts/build_lambda_zip.py
+```
+
+The build runs the backend and frontend tests before writing `bharat-clock-lambda-v2.zip`. The archive contains `lambda_function.py`, `rules.json`, and `index.html` at its root. The build prints its SHA-256 checksum.

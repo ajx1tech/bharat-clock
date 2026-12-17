@@ -1,8 +1,6 @@
+bharat-clock-lambda*.zip
+.venv/
 __pycache__/
 .pytest_cache/
 *.pyc
 .DS_Store
-
-.venv/
-__pycache__/
-.pytest_cache/

@@ -108,15 +108,31 @@ def test_cert_overdue_has_appeal_ladder():
 
 
 def test_cert_unknown_days_requires_input():
+    unknown_rule = dict(NCL, days=None, verification_status="VERIFY-NEEDED")
     with pytest.raises(lf.ApiError):
-        lf.calc_cert({"application_date": "2026-10-01"}, NCL, T)
-    r = lf.calc_cert({"application_date": "2026-10-01", "custom_days": 21}, NCL, T)
+        lf.calc_cert({"application_date": "2026-10-01"}, unknown_rule, T)
+    r = lf.calc_cert({"application_date": "2026-10-01", "custom_days": 21}, unknown_rule, T)
     assert r["days_allowed"] == 21 and r["verification_status"] == "VERIFY-NEEDED"
+
+
+def test_ncl_default_21_and_custom_days_override():
+    r_def = lf.calc_cert({"application_date": "2026-10-01"}, NCL, T)
+    assert r_def["days_allowed"] == 21
+    assert r_def["due_date"] == "2026-10-22"
+    assert r_def["verification_status"] == "SECONDARY"
+    assert r_def["officers"]["designated"] == "Sub-Divisional Officer (SDO)"
+    assert r_def["officers"]["first"] == "Additional Collector"
+    assert r_def["officers"]["second"] == "Collector"
+
+    r_ovr = lf.calc_cert({"application_date": "2026-10-01", "custom_days": 30}, NCL, T)
+    assert r_ovr["days_allowed"] == 30
+    assert r_ovr["due_date"] == "2026-10-31"
 
 
 # ---------- route tests with mocked DynamoDB ----------
 def test_health_and_html(aws):
-    assert call("GET", "/api/health")[0] == 200
+    code, health = call("GET", "/api/health")
+    assert code == 200 and health["ok"] is True and health["version"] == "2026-12-14"
     code, html = call("GET", "/")
     assert code == 200 and "Bharat Clock" in html
 
@@ -124,7 +140,9 @@ def test_health_and_html(aws):
 def test_rules_seeded_once(aws):
     code, body = call("GET", "/api/rules")
     assert code == 200 and len(body["rules"]) == 5
-    assert body["appeal_windows"]["verification_status"] == "VERIFY-NEEDED"
+    assert body["meta"]["version"] == "2026-12-14"
+    assert body["appeal_windows"]["verification_status"] == "OFFICIAL-LISTING"
+    assert "second_appeal" in body["appeal_windows"]
     code, body2 = call("GET", "/api/rules")
     assert len(body2["rules"]) == 5  # no duplicates
 
@@ -196,3 +214,74 @@ def test_rules_reseed_when_version_changes(aws, monkeypatch):
     assert "mh-caste-certificate" not in ids and len(ids) == 4
     assert [r for r in body["rules"] if r["id"] == "mh-income-certificate"][0]["days"] == 21
     assert body["meta"]["version"] == "9999-test"
+
+
+def test_auto_reseed_to_2026_12_14(aws):
+    stale_seed = {
+        "meta": {"version": "2026-11-17", "note": "old"},
+        "rules": [{"id": "msme-delayed-payment", "pack": "msme", "name": {"en": "Old"}, "verification_status": "SECONDARY"}],
+        "appeal_windows": {"first_appeal": "old", "commission_appeal": "old", "verification_status": "VERIFY-NEEDED"},
+    }
+    lf.seed_rules(stale_seed)
+    code, body = call("GET", "/api/rules")
+    assert code == 200
+    assert body["meta"]["version"] == "2026-12-14"
+    by_id = {r["id"]: r for r in body["rules"]}
+    assert by_id["msme-delayed-payment"]["verification_status"] == "OFFICIAL-LISTING"
+    assert by_id["mh-ncl-certificate"]["days"] == 21
+    assert by_id["mh-caste-certificate"]["days"] == 45
+    assert body["appeal_windows"]["verification_status"] == "OFFICIAL-LISTING"
+
+
+def test_msme_multilingual_drafts_and_timeline(aws):
+    inputs = {
+        "acceptance_date": "2026-09-01",
+        "amount": 100000,
+        "bank_rate": 6.25,
+        "udyam": True,
+        "buyer": "Acme Buyer",
+        "invoice": "INV-42",
+        "your_name": "Mini Supplier",
+    }
+    en = lf.calc_msme(inputs, MSME, T, lang="en")
+    assert "Section 15" in en["draft"] and "Section 16" in en["draft"]
+    assert "18.75%" in en["draft"] and "Section 43B(h)" in en["draft"]
+    assert en["timeline"] == {"start_date": "2026-09-01", "due_date": "2026-09-16", "as_of": "2026-11-17"}
+    assert "udyam_certificate" in en["evidence_checklist"]
+
+    code_hi, hi = call("POST", "/api/calc", {"pack": "msme", "lang": "hi", "inputs": inputs})
+    assert code_hi == 200 and hi["lang"] == "hi"
+    assert "धारा 15" in hi["draft"] and "धारा 16" in hi["draft"]
+    assert "18.75%" in hi["draft"] and "धारा 43B(h)" in hi["draft"]
+    assert hi["timeline"]["start_date"] == "2026-09-01" and hi["timeline"]["due_date"] == "2026-09-16"
+
+    code_mr, mr = call("POST", "/api/calc", {"pack": "msme", "lang": "mr", "inputs": inputs})
+    assert code_mr == 200 and mr["lang"] == "mr"
+    assert "कलम 15" in mr["draft"] and "कलम 16" in mr["draft"]
+    assert "18.75%" in mr["draft"] and "कलम 43B(h)" in mr["draft"]
+    assert len(mr["evidence_checklist"]) >= 4
+
+
+def test_cert_multilingual_drafts_and_timeline(aws):
+    overdue_inputs = {"application_date": "2026-10-01", "application_no": "APP-99", "your_name": "Asha"}
+    en = lf.calc_cert(overdue_inputs, INC, T, lang="en")
+    assert "Section 9" in en["draft"] and "Tahsildar" in en["draft"]
+    assert en["timeline"] == {
+        "start_date": "2026-10-01",
+        "due_date": "2026-10-16",
+        "as_of": "2026-11-17",
+        "first_appeal_deadline": "2026-11-15",
+    }
+    assert "application_receipt" in en["evidence_checklist"]
+
+    code_hi, hi = call("POST", "/api/calc", {"pack": "cert", "rule_id": "mh-income-certificate", "lang": "hi", "inputs": overdue_inputs})
+    assert code_hi == 200 and hi["lang"] == "hi"
+    assert "धारा 9" in hi["draft"] and "आय प्रमाणपत्र" in hi["draft"] and "Tahsildar" in hi["draft"]
+
+    code_mr, mr = call("POST", "/api/calc", {"pack": "cert", "rule_id": "mh-income-certificate", "lang": "mr", "inputs": overdue_inputs})
+    assert code_mr == 200 and mr["lang"] == "mr"
+    assert "कलम 9" in mr["draft"] and "उत्पन्न प्रमाणपत्र" in mr["draft"] and "Tahsildar" in mr["draft"]
+
+    on_time = lf.calc_cert({"application_date": "2026-11-10"}, INC, T, lang="en")
+    assert on_time["status"] == "ok"
+    assert on_time["timeline"]["first_appeal_deadline"] is None
